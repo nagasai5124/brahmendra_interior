@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  h1, h2, .font-display {
+    font-family: "Syne", sans-serif;
+  }
+}
+
+/* Soft warm sand scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 163, 115, 0.45);
+  border-radius: 9999px;
+}
