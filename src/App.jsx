@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -10,11 +10,23 @@ import { useProducts } from "./hooks/useProducts";
 
 export default function App() {
   const [activeTag, setActiveTag] = useState("all");
+  const [designSubFilter, setDesignSubFilter] = useState("all");
   const [modalState, setModalState] = useState({ item: null, initialIndex: 0 });
-  // Start in warm Daylight linen mode by default for an inviting, soft first impression
   const [darkMode, setDarkMode] = useState(false);
 
   const { products, loading } = useProducts(activeTag);
+
+  function handleSelectTag(tag) {
+    setActiveTag(tag);
+    setDesignSubFilter("all");
+  }
+
+  const visibleProducts = useMemo(() => {
+    if (activeTag === "designing" && designSubFilter !== "all") {
+      return products.filter((item) => item.subType === designSubFilter);
+    }
+    return products;
+  }, [products, activeTag, designSubFilter]);
 
   return (
     <div
@@ -24,8 +36,17 @@ export default function App() {
           : "bg-[#FAF7F2] text-[#2C2520]"
       }`}
     >
-      <Navbar darkMode={darkMode} onToggleTheme={() => setDarkMode((prev) => !prev)} />
-      <Hero darkMode={darkMode} />
+      <Navbar
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onResetHome={() => handleSelectTag("all")}
+      />
+      <Hero
+        darkMode={darkMode}
+        activeTag={activeTag}
+        designSubFilter={designSubFilter}
+        onSelectDesignSubFilter={setDesignSubFilter}
+      />
 
       <main className="mx-auto max-w-7xl px-6 pb-20">
         {loading ? (
@@ -42,7 +63,7 @@ export default function App() {
         ) : (
           <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-12">
             <AnimatePresence mode="popLayout">
-              {products.map((item, index) => (
+              {visibleProducts.map((item, index) => (
                 <BentoCard
                   key={item.id}
                   item={item}
@@ -58,11 +79,11 @@ export default function App() {
         )}
       </main>
 
-      <Footer darkMode={darkMode} />
+      <Footer darkMode={darkMode} onSelectTag={handleSelectTag} />
 
       <FloatingDock
         activeTag={activeTag}
-        onSelectTag={setActiveTag}
+        onSelectTag={handleSelectTag}
         darkMode={darkMode}
       />
 

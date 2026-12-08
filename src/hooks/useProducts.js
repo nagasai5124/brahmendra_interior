@@ -2,8 +2,16 @@ import { useState, useEffect } from "react";
 import { fetchProductsByTag } from "../services/cloudinaryService";
 import { FALLBACK_PRODUCTS } from "../data/fallbackProducts";
 
+function getFallbackForTag(tag) {
+  if (tag === "all") {
+    return FALLBACK_PRODUCTS.filter((item) => item.featured);
+  }
+  const matched = FALLBACK_PRODUCTS.filter((item) => item.tag === tag);
+  return matched.length > 0 ? matched : FALLBACK_PRODUCTS;
+}
+
 export function useProducts(activeTag) {
-  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const [products, setProducts] = useState(() => getFallbackForTag(activeTag));
   const [loading, setLoading] = useState(false);
   const [isFallback, setIsFallback] = useState(false);
 
@@ -19,13 +27,13 @@ export function useProducts(activeTag) {
           if (items.length > 0) {
             setProducts(items);
           } else {
-            setProducts(FALLBACK_PRODUCTS);
+            setProducts(getFallbackForTag(activeTag));
             setIsFallback(true);
           }
         }
       } catch {
         if (!cancelled) {
-          setProducts(FALLBACK_PRODUCTS);
+          setProducts(getFallbackForTag(activeTag));
           setIsFallback(true);
         }
       } finally {

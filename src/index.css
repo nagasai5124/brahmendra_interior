@@ -10,7 +10,18 @@
   }
 }
 
-/* Soft warm sand scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.logo-emblem {
+  clip-path: inset(0 0 8% 0);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }

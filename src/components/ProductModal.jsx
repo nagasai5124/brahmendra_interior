@@ -34,7 +34,7 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
   }, [item, images.length, onClose]);
 
   const inquiryMessage = item
-    ? `Hi ${STUDIO_CONFIG.name}! I'd love pricing and catalog specs for: ${item.title} (${item.dimensions})`
+    ? `Hi ${STUDIO_CONFIG.name}! I'd like details & a quote for [${item.categoryLabel || item.badge}]: ${item.title} (${item.dimensions})`
     : "";
 
   const whatsappHref = STUDIO_CONFIG.whatsappNumber
@@ -71,7 +71,6 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
               <X className="h-5 w-5" />
             </button>
 
-            {/* Multi-Angle Gallery Viewer */}
             <div className="relative h-80 overflow-hidden bg-[#181513] md:col-span-7 md:h-[520px]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -107,7 +106,6 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
                     <ChevronRight className="h-5 w-5" />
                   </button>
 
-                  {/* Clickable Thumbnail Strip */}
                   <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-2xl border border-white/15 bg-[#1C1815]/65 p-1.5 backdrop-blur-md">
                     {images.map((img, idx) => (
                       <button
@@ -164,7 +162,7 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
                           darkMode ? "text-[#A89E93]" : "text-[#7A6D62]"
                         }`}
                       >
-                        MATERIAL FINISH
+                        SPECIFICATION / FINISH
                       </p>
                       <p className="font-medium">{item.material}</p>
                     </div>
@@ -181,7 +179,7 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
                           darkMode ? "text-[#A89E93]" : "text-[#7A6D62]"
                         }`}
                       >
-                        DIMENSIONS
+                        DIMENSIONS / SCOPE
                       </p>
                       <p className="font-medium">{item.dimensions}</p>
                     </div>
@@ -200,7 +198,7 @@ export default function ProductModal({ item, initialIndex = 0, onClose, darkMode
                 }`}
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>REQUEST LOOKBOOK &amp; QUOTE</span>
+                <span>REQUEST CONSULTATION &amp; QUOTE</span>
               </a>
             </div>
           </motion.div>

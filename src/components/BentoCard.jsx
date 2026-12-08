@@ -20,13 +20,16 @@ export default function BentoCard({ item, index, darkMode, onSelect }) {
     damping: 26,
   });
 
-  // Automatically crossfade through multiple product angles; pauses when hovered
+  useEffect(() => {
+    setImgIndex(0);
+  }, [item.id]);
+
   useEffect(() => {
     if (images.length <= 1 || isHovered) return;
 
     const interval = setInterval(() => {
       setImgIndex((prev) => (prev + 1) % images.length);
-    }, 3400 + (index % 3) * 550);
+    }, 3200 + (index % 3) * 550);
 
     return () => clearInterval(interval);
   }, [images.length, isHovered, index]);
@@ -66,12 +69,11 @@ export default function BentoCard({ item, index, darkMode, onSelect }) {
           : "border-[#2C2520]/8 bg-[#F0EAE1] shadow-xl shadow-[#D6C9B8]/45"
       }`}
     >
-      {/* Crossfading Multi-Image Slideshow */}
       <AnimatePresence mode="sync">
         <motion.img
           key={images[imgIndex]?.thumb}
           src={images[imgIndex]?.thumb}
-          alt={`${item.title} — angle ${imgIndex + 1}`}
+          alt={`${item.title} — view ${imgIndex + 1}`}
           loading="lazy"
           initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: isHovered ? 1.05 : 1 }}
@@ -81,12 +83,10 @@ export default function BentoCard({ item, index, darkMode, onSelect }) {
         />
       </AnimatePresence>
 
-      {/* Warm espresso gradient scrim */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1512]/85 via-[#1A1512]/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1512]/88 via-[#1A1512]/22 to-transparent" />
 
-      {/* Top Row: Single-line Badge + Slideshow Indicator Pills + Arrow */}
       <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#F3E5D8]/25 bg-[#241D18]/55 px-3.5 py-1 text-[11px] font-semibold tracking-widest text-[#F0C8A0] backdrop-blur-md">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-[#F3E5D8]/25 bg-[#241D18]/60 px-3.5 py-1 text-[11px] font-semibold tracking-widest text-[#F0C8A0] backdrop-blur-md">
           {item.badge}
         </span>
 
@@ -116,13 +116,12 @@ export default function BentoCard({ item, index, darkMode, onSelect }) {
         </span>
       </div>
 
-      {/* Bottom Metadata */}
-      <div className="pointer-events-none absolute bottom-5 left-5 right-5 z-10 flex items-end justify-between text-[#FAF6F0]">
+      <div className="pointer-events-none absolute bottom-5 left-5 right-5 z-10 flex items-end justify-between gap-3 text-[#FAF6F0]">
         <div>
           <p className="text-xs uppercase tracking-widest text-[#E0D5C8]">{item.material}</p>
           <h3 className="font-display mt-1 text-2xl font-bold tracking-tight">{item.title}</h3>
         </div>
-        <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#F3E5D8]/20 bg-[#261F1A]/50 px-3.5 py-1 text-xs font-medium text-[#F5EDE3] backdrop-blur-md sm:inline-block">
+        <span className="hidden shrink-0 whitespace-nowrap rounded-full border border-[#F3E5D8]/20 bg-[#261F1A]/55 px-3.5 py-1 text-xs font-medium text-[#F5EDE3] backdrop-blur-md sm:inline-block">
           Inspect
         </span>
       </div>

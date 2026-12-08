@@ -1,26 +1,26 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ROOM_TAGS } from "../config/constants";
+import { SERVICE_CATEGORIES } from "../config/constants";
 
 export default function FloatingDock({ activeTag, onSelectTag, darkMode }) {
   return (
-    <div className="fixed bottom-6 left-1/2 z-40 w-max max-w-[92vw] -translate-x-1/2">
+    <div className="fixed bottom-5 left-1/2 z-40 w-max max-w-[94vw] -translate-x-1/2">
       <nav
-        aria-label="Room category filters"
-        className={`flex items-center gap-1 overflow-x-auto rounded-full border p-2 shadow-2xl backdrop-blur-2xl transition-colors duration-500 ${
+        aria-label="Service and product categories"
+        className={`no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full border p-1.5 shadow-2xl backdrop-blur-2xl transition-colors duration-500 ${
           darkMode
-            ? "border-[#E8DFD5]/12 bg-[#241F1C]/85 shadow-black/50"
-            : "border-[#2C2520]/10 bg-[#F7F3EC]/88 shadow-[#C7B8A5]/45"
+            ? "border-[#E8DFD5]/12 bg-[#241F1C]/88 shadow-black/50"
+            : "border-[#2C2520]/10 bg-[#F7F3EC]/90 shadow-[#C7B8A5]/45"
         }`}
       >
-        {ROOM_TAGS.map((tab) => {
+        {SERVICE_CATEGORIES.map((tab) => {
           const isActive = activeTag === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => onSelectTag(tab.id)}
-              className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold tracking-wide transition-colors ${
+              className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold tracking-wide transition-colors ${
                 isActive
                   ? darkMode
                     ? "text-[#1C1815]"

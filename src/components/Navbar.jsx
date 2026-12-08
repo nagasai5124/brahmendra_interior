@@ -1,24 +1,40 @@
 import React from "react";
 import { Sun, Moon } from "lucide-react";
 import { STUDIO_CONFIG } from "../config/constants";
+import BrahmaWordmark from "./BrahmaWordmark";
 
-export default function Navbar({ darkMode, onToggleTheme }) {
+export default function Navbar({ darkMode, onToggleTheme, onResetHome }) {
   return (
-    <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-      <div className="flex items-center gap-3">
+    <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <button
+        type="button"
+        onClick={onResetHome}
+        className="group flex items-center gap-3.5 text-left"
+      >
         <div
-          className={`font-display flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold transition-colors duration-500 ${
+          className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border p-1 shadow-sm transition-all duration-500 ${
             darkMode
-              ? "bg-[#E2AD7E] text-[#1C1815]"
-              : "bg-[#C98A5B] text-[#FAF7F2]"
+              ? "border-[#E2AD7E]/25 bg-[#FAF7F2]"
+              : "border-[#2C2520]/12 bg-white"
           }`}
         >
-          A/S
+          <img
+            src={STUDIO_CONFIG.logoIcon}
+            alt={`${STUDIO_CONFIG.name} Emblem`}
+            className="logo-emblem h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </div>
-        <span className="font-display text-lg font-extrabold tracking-tight">
-          {STUDIO_CONFIG.name}
-        </span>
-      </div>
+        <div>
+          <BrahmaWordmark size="md" darkMode={darkMode} />
+          <span
+            className={`mt-0.5 hidden text-[10px] font-semibold tracking-[0.22em] sm:block ${
+              darkMode ? "text-[#C7B8A5]" : "text-[#8A6D53]"
+            }`}
+          >
+            {STUDIO_CONFIG.pillars}
+          </span>
+        </div>
+      </button>
 
       <button
         type="button"

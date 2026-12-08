@@ -1,4 +1,4 @@
-import { CLOUDINARY_CONFIG } from "../config/constants";
+import { CLOUDINARY_CONFIG, SERVICE_CATEGORIES } from "../config/constants";
 import { FALLBACK_PRODUCTS } from "../data/fallbackProducts";
 
 const tagCache = new Map();
@@ -8,12 +8,17 @@ function buildAssetUrl(publicId, transform) {
   return `https://res.cloudinary.com/${cloudName}/image/upload/${transform}/${publicId}`;
 }
 
+function getCategoryLabel(tagId) {
+  const found = SERVICE_CATEGORIES.find((cat) => cat.id === tagId);
+  return found ? found.label : tagId;
+}
+
 export async function fetchProductsByTag(tag) {
   const { cloudName, thumbTransform, fullTransform } = CLOUDINARY_CONFIG;
 
   if (!cloudName || cloudName === "demo") {
     return tag === "all"
-      ? FALLBACK_PRODUCTS
+      ? FALLBACK_PRODUCTS.filter((item) => item.featured)
       : FALLBACK_PRODUCTS.filter((item) => item.tag === tag);
   }
 
@@ -35,7 +40,6 @@ export async function fetchProductsByTag(tag) {
 
   (payload.resources || []).forEach((asset, idx) => {
     const custom = asset.context?.custom || {};
-    // Images sharing the same "group" context metadata key combine into a multi-image slideshow card
     const groupKey = custom.group || asset.public_id;
     const imageEntry = {
       thumb: buildAssetUrl(asset.public_id, thumbTransform),
@@ -45,13 +49,16 @@ export async function fetchProductsByTag(tag) {
     if (grouped.has(groupKey)) {
       grouped.get(groupKey).images.push(imageEntry);
     } else {
+      const resolvedTag = custom.category || targetTag;
       grouped.set(groupKey, {
         id: groupKey,
         title: custom.caption || `Studio Edition #${idx + 1}`,
-        tag: targetTag,
-        material: custom.material || "Curated Architectural Finish",
-        dimensions: custom.dimensions || "Custom Dimensions Available",
-        badge: (custom.badge || targetTag).toUpperCase(),
+        tag: resolvedTag,
+        subType: custom.subType || "",
+        categoryLabel: getCategoryLabel(resolvedTag),
+        material: custom.material || "Curated Architectural Specification",
+        dimensions: custom.dimensions || "Custom Dimensions & Execution",
+        badge: (custom.badge || getCategoryLabel(resolvedTag)).toUpperCase(),
         images: [imageEntry],
       });
     }
